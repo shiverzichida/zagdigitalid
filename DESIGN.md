@@ -4,6 +4,7 @@
 ## 1. Product Identity & Brand Voice
 - **Name:** ZAG Digital Indonesia (CV IT Konsultan)
 - **Domain:** [zagdigitalid.com](https://zagdigitalid.com)
+- **Official Instagram:** [@zagdigital.id](https://instagram.com/zagdigital.id)
 - **Positioning:** High-End Software Engineering, Enterprise Information Systems (Logistics / ERP), and Smart Hardware IoT (Face ID Gates & Biometric Lockers).
 - **Visual Voice:** Precise, Architectural, Modern, Trustworthy, Restrained Enterprise.
 - **Target Audience:** Business Owners, Operations Directors, IT Managers, and Entrepreneurs who value rock-solid stability and real execution over gimmicks.
@@ -20,31 +21,33 @@
 5. **No Decorative Bloat:** Every badge, icon, and button must communicate a real piece of information or action.
 
 ### ✅ What We Enforce:
-1. **Intentional Hierarchy:** The most important action (WhatsApp Consultation) must be unmistakably clear on every viewport.
-2. **Tactile Micro-Interactions:** Buttons have active scaling (`active:scale-[0.98]`), borders brighten on hover (`hover:border-cyan-500/50`), and transitions are swift ($150\text{ms} - 250\text{ms}$).
-3. **Proof-First Presentation:** Emphasize live links, real screenshots, verified metrics, and contractual guarantees (e.g., 30-Day Free Minor Maintenance).
-4. **Responsive Integrity:** Flawless layout on 360px mobile viewports through 4K displays.
+1. **Official Brand Identity Alignment:** All accent colors, badges, and glows align directly with the official Instagram logo palette (`#244890` Royal Cobalt Blue + `#38bdf8` Sky Wave + Pure Crisp White).
+2. **Intentional Hierarchy:** The most important action (WhatsApp Consultation) must be unmistakably clear on every viewport.
+3. **Tactile Micro-Interactions:** Buttons have active scaling (`active:scale-[0.98]`), borders brighten on hover (`hover:border-sky-500/50`), and transitions are swift ($150\text{ms} - 250\text{ms}$).
+4. **Proof-First Presentation:** Emphasize live links, real screenshots, verified metrics, and contractual guarantees (e.g., 30-Day Free Minor Maintenance).
+5. **Responsive Integrity:** Flawless layout on 360px mobile viewports through 4K displays.
 
 ---
 
-## 3. Color Tokens & Semantic Usage
+## 3. Color Tokens & Semantic Usage (Instagram Logo Aligned)
 
 ```
-Background Primary   : #070a12 (Deep Cosmic Slate)
-Background Surface   : #0c1322 (Elevated Card Surface)
-Background Hover     : #131d33 (Interactive Hover Surface)
+Background Primary   : #080d1a (Deep Royal Navy - matches logo dark undertones)
+Background Surface   : #0c1428 (Elevated Card Surface)
+Background Hover     : #131f3d (Interactive Hover Surface)
 
 Border Subtle        : rgba(255, 255, 255, 0.08)
-Border Hover         : rgba(6, 182, 212, 0.40) (Cyan 500 Glow)
+Border Hover         : rgba(56, 189, 248, 0.40) (Sky Blue Glow)
 
 Text Primary         : #f8fafc (Slate 50 - High Crisp Readability)
 Text Secondary       : #cbd5e1 (Slate 300 - High Contrast Description)
 Text Muted           : #94a3b8 (Slate 400 - Metadata & Labels)
 
-Accent Cyan          : #06b6d4 (Cyan 500 - Primary Brand Accent)
-Accent Sky           : #38bdf8 (Sky 400 - Highlight Text)
-Accent Emerald       : #10b981 (Emerald 500 - Active Status / WhatsApp)
-Accent Indigo        : #6366f1 (Indigo 500 - Secondary Tech Accent)
+Brand Cobalt Royal   : #244890 / #1e3a8a (Official Instagram Monogram Background)
+Brand Ocean Azure    : #2563eb / #3b82f6 (Primary Interactive Action Gradients)
+Brand Sky Wave       : #38bdf8 / #7dd3fc (Official Wave Highlights & Badges)
+Accent Emerald       : #10b981 (Active WhatsApp & Verification Status)
+Accent Ice White     : #ffffff (ZAG Monogram & Primary Typography)
 ```
 
 ---
@@ -58,22 +61,18 @@ Accent Indigo        : #6366f1 (Indigo 500 - Secondary Tech Accent)
 - **Micro / Badge:** `text-xs font-mono tracking-wider font-semibold`
 - **Fonts:**
   - Primary UI: `Plus Jakarta Sans`, sans-serif
-  - System / Monospace: `JetBrains Mono`, monospace
+  - Code & Metrics: `JetBrains Mono`, monospace
 
 ---
 
-## 5. Spacing & Rhythm System
-- **Section Vertical Padding:** `py-20 md:py-28`
-- **Component Gap:** `gap-4 sm:gap-6 lg:gap-8`
-- **Card Inner Padding:** `p-6 sm:p-7`
-- **Button Padding:** `px-5 py-3 rounded-xl font-semibold`
+## 5. Component Patterns
 
----
+### Buttons
+- **Primary CTA:** `bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/25 active:scale-[0.98]`
+- **Secondary CTA:** `bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-slate-200 rounded-xl`
+- **WhatsApp Direct:** `bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold shadow-md shadow-emerald-500/20`
 
-## 6. Component Checklist for Future Extensions
-When adding new pages or features:
-- [ ] Is contrast verified for dark mode?
-- [ ] Are mobile tap targets $\ge 44\times 44$ px?
-- [ ] Are external links decorated with clear icons and `rel="noopener noreferrer"`?
-- [ ] Does it avoid nested container cards?
-- [ ] Is there an immediate route to WhatsApp (`089619320345`)?
+### Cards
+- Elevated surface `#0c1428` with subtle border `border-slate-800/80`
+- Hover state: `hover:border-sky-500/40 hover:bg-slate-900/80`
+- Padding: `p-6 sm:p-7` with consistent border radius `rounded-2xl`

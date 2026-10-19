@@ -19,7 +19,7 @@ interface Props {
 const {
   title = `${COMPANY_INFO.name} | ${COMPANY_INFO.tagline}`,
   description = "Partner IT Consultant & Software House terpercaya di Indonesia. Melayani pembuatan Web Kustom, Sistem Informasi (SI), ERP, HRIS, IoT Face ID Gate & Smart Locker.",
-  image = "https://www.zagdigitalid.com/portfolio/westfit.jpg",
+  image = "https://www.zagdigitalid.com/zag-logo.jpg",
   canonicalUrl = `https://www.zagdigitalid.com${Astro.url.pathname.replace(/\/$/, '') || '/'}`,
   article,
   jsonLd
@@ -34,7 +34,7 @@ const baseJsonLd = {
       "@id": "https://www.zagdigitalid.com/#organization",
       "name": "ZAG Digital Indonesia",
       "url": "https://www.zagdigitalid.com",
-      "logo": "https://www.zagdigitalid.com/favicon.svg",
+      "logo": "https://www.zagdigitalid.com/zag-logo.jpg",
       "description": "Software House & IoT Engineering Specialist di Indonesia",
       "sameAs": [
         "https://instagram.com/zagdigital.id",
@@ -66,7 +66,9 @@ const baseJsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/zag-logo.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/zag-logo.jpg" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
 
@@ -77,7 +79,7 @@ const baseJsonLd = {
     <meta name="keywords" content="software house indonesia, jasa pembuatan website, turnstile gate face id gym, smart locker iot, sistem informasi logistik, bill of lading system, hris cuti, web developer indonesia, zag digital, it consultant" />
     <meta name="author" content="ZAG Digital Indonesia" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#070a12" />
+    <meta name="theme-color" content="#080d1a" />
     <meta name="google-site-verification" content="google126a88e9db913595" />
 
     <!-- Open Graph / Facebook -->
@@ -115,11 +117,12 @@ const baseJsonLd = {
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd || baseJsonLd)} />
   </head>
-  <body class="bg-[#070a12] text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden">
-    <!-- Subtle Background Glows -->
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-radial-glow pointer-events-none -z-10 opacity-70"></div>
-    <div class="glow-mesh -top-40 -left-40 w-96 h-96 bg-cyan-600/15 -z-10"></div>
-    <div class="glow-mesh top-1/3 -right-40 w-[30rem] h-[30rem] bg-indigo-600/10 -z-10"></div>
+  <body class="bg-[#080d1a] text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden">
+    <!-- Subtle Background Glows matching Royal Blue & Sky Wave Palette -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-radial-glow pointer-events-none -z-10 opacity-75"></div>
+    <div class="glow-mesh -top-40 -left-40 w-96 h-96 bg-blue-600/20 -z-10"></div>
+    <div class="glow-mesh top-1/3 -right-40 w-[30rem] h-[30rem] bg-sky-500/15 -z-10"></div>
+    <div class="glow-mesh bottom-1/4 -left-32 w-80 h-80 bg-blue-700/15 -z-10"></div>
 
     <slot />
   </body>

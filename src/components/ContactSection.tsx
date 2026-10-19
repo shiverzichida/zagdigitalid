@@ -82,7 +82,7 @@ export default function ContactSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/40 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/70 border border-blue-500/30 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-4">
             Hubungi Kami
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
@@ -121,7 +121,7 @@ export default function ContactSection() {
                   <div className="text-sm font-bold text-white group-hover:text-pink-400 transition-colors">
                     {COMPANY_INFO.instagramHandle}
                   </div>
-                  <div className="text-[11px] text-cyan-400 mt-0.5">Ikuti update & tips teknologi →</div>
+                  <div className="text-[11px] text-sky-400 mt-0.5">Ikuti update & tips teknologi →</div>
                 </div>
               </a>
 
@@ -160,15 +160,15 @@ export default function ContactSection() {
 
               {/* Operational Hours */}
               <div className="pt-4 border-t border-slate-800 flex items-center gap-3 text-xs text-slate-400">
-                <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
+                <Clock className="w-4 h-4 text-sky-400 shrink-0" />
                 <span>{COMPANY_INFO.operatingHours}</span>
               </div>
 
             </div>
 
             {/* Guarantee Box */}
-            <div className="p-5 rounded-2xl bg-cyan-950/20 border border-cyan-800/40 text-xs text-slate-300 space-y-2">
-              <div className="flex items-center gap-2 text-cyan-300 font-semibold text-sm">
+            <div className="p-5 rounded-2xl bg-blue-950/40 border border-blue-800/50 text-xs text-slate-300 space-y-2">
+              <div className="flex items-center gap-2 text-sky-300 font-semibold text-sm">
                 <Sparkles className="w-4 h-4" />
                 <span>Purna Jual Terjamin</span>
               </div>
@@ -302,7 +302,7 @@ export default function ContactSection() {
                         name="project_type"
                         value={formData.project_type}
                         onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors"
                       >
                         <option value="Custom Web Application">Custom Web Application</option>
                         <option value="Sistem Informasi & ERP">Sistem Informasi (SI) & ERP</option>
@@ -322,7 +322,7 @@ export default function ContactSection() {
                         name="estimated_budget"
                         value={formData.estimated_budget}
                         onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors"
                       >
                         <option value="< Rp 5.000.000">&lt; Rp 5.000.000</option>
                         <option value="Rp 5.000.000 - Rp 15.000.000">Rp 5.000.000 - Rp 15.000.000</option>
@@ -334,7 +334,7 @@ export default function ContactSection() {
 
                   <div>
                     <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                      Rincian Kebutuhan & Ekspektasi <span className="text-cyan-400">*</span>
+                      Rincian Kebutuhan & Ekspektasi <span className="text-sky-400">*</span>
                     </label>
                     <textarea
                       name="message"
@@ -343,14 +343,14 @@ export default function ContactSection() {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Jelaskan kebutuhan sistem Anda secara singkat (fitur yang diinginkan, alur kerja, kendala yang dihadapi saat ini)..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors resize-none"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-cyan-500/25 transition-all active:scale-[0.99] disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-lg shadow-blue-500/25 transition-all active:scale-[0.99] disabled:opacity-50"
                   >
                     {loading ? (
                       <span>Memproses Pengiriman...</span>

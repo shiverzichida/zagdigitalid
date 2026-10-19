@@ -1,28 +1,13 @@
 import React, { useState } from 'react';
-import { Calculator, Check, MessageSquare, Sparkles, Clock, ShieldCheck } from 'lucide-react';
+import { Calculator, Check, MessageSquare, Clock, ShieldCheck, Sparkles } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
-
-interface ProjectType {
-  id: string;
-  name: string;
-  desc: string;
-  basePrice: number;
-  durationDays: number;
-}
-
-interface FeatureAddon {
-  id: string;
-  name: string;
-  desc: string;
-  price: number;
-  durationDays: number;
-}
+import type { ProjectType, FeatureAddon } from '../lib/types';
 
 const PROJECT_TYPES: ProjectType[] = [
   {
-    id: 'landing-company',
+    id: 'company-profile',
     name: 'Company Profile & Landing Page',
-    desc: 'Website modern, responsif, SEO-friendly, dan animasi interaktif.',
+    desc: 'Website representasi profesional kilat, SEO-friendly, & responsif.',
     basePrice: 2500000,
     durationDays: 7,
   },
@@ -69,47 +54,47 @@ const ADDONS: FeatureAddon[] = [
     name: 'Smart Locker IoT (Face ID Credential)',
     desc: 'Loker tanpa kunci fisik, buka & kunci via scan wajah member',
     price: 3500000,
-    durationDays: 5,
+    durationDays: 7,
   },
   {
     id: 'domain-hosting',
-    name: 'Domain .id/.com + Cloud Hosting 1 Tahun',
-    desc: 'Setup server high-speed, SSL, & domain resmi',
-    price: 500000,
+    name: 'Domain .id / .com + Cloud Edge Server',
+    desc: 'Infrastruktur cloud global, free SSL selamanya, & setup DNS.',
+    price: 750000,
     durationDays: 1,
   },
   {
-    id: 'pdf-invoice',
-    name: 'Generator PDF Invoice & Cetak Otomatis',
-    desc: 'Template faktur/invoice otomatis berstandar pajak',
-    price: 850000,
-    durationDays: 3,
-  },
-  {
-    id: 'wa-notification',
-    name: 'Notifikasi Otomatis via WhatsApp',
-    desc: 'Kirim notifikasi tagihan/status ke nomor klien',
-    price: 750000,
-    durationDays: 2,
-  },
-  {
-    id: 'payment-gateway',
-    name: 'Integrasi Payment Gateway (QRIS, VA)',
-    desc: 'Terima pembayaran otomatis tanpa cek mutasi manual',
+    id: 'invoice-pdf',
+    name: 'Auto Invoice & Bill of Lading Generator',
+    desc: 'Cetak PDF invoice & dokumen maritim sekali klik dari web.',
     price: 1500000,
     durationDays: 4,
   },
   {
-    id: 'membership-parking',
-    name: 'Modul Member & Manajemen Parkir',
-    desc: 'Integrasi RFID / barcode untuk kartu akses & gate parkir',
+    id: 'whatsapp-bot',
+    name: 'Integrasi WhatsApp Notifikasi Otomatis',
+    desc: 'Kirim invoice, reminder jatuh tempo, & status order ke WA klien.',
+    price: 1500000,
+    durationDays: 5,
+  },
+  {
+    id: 'multilevel-auth',
+    name: 'Multi-Role User Access (Admin, Staff, Client)',
+    desc: 'Hak akses bertingkat dengan audit log keamanan transaksi.',
     price: 1200000,
     durationDays: 4,
   },
   {
-    id: 'extended-maintenance',
-    name: 'Paket Maintenance & CCTV Monitoring 1 Tahun',
-    desc: 'Monitoring 24/7, backup harian & maintenance hardware loker/CCTV',
+    id: 'seo-speed',
+    name: 'Optimasi SEO On-Page & Skor 95+ PageSpeed',
+    desc: 'Konfigurasi meta schema, robots.txt, sitemap XML, & Core Web Vitals.',
+    price: 1000000,
+    durationDays: 3,
+  },
+  {
+    id: 'maintenance-extended',
+    name: 'Perpanjangan SLA Garansi 3 Bulan',
+    desc: 'Dukungan teknis prioritas, backup database mingguan, & konsultasi.',
     price: 1500000,
     durationDays: 0,
   },
@@ -169,12 +154,12 @@ export default function ProjectCalculator() {
   };
 
   return (
-    <section id="calculator" class="py-24 relative overflow-hidden">
+    <section id="calculator" className="py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-800/40 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-500/30 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-4">
             <Calculator className="w-4 h-4" />
             <span>Kalkulator Transparan</span>
           </div>
@@ -195,7 +180,7 @@ export default function ProjectCalculator() {
             {/* Step 1: Project Type */}
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-7">
               <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 text-xs font-extrabold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">
                   1
                 </span>
                 <span>Pilih Jenis Sistem / Aplikasi</span>
@@ -214,20 +199,20 @@ export default function ProjectCalculator() {
                       onClick={() => setSelectedType(type)}
                       className={`text-left p-4 rounded-xl border transition-all ${
                         isSelected
-                          ? 'bg-cyan-950/40 border-cyan-500 text-white shadow-md shadow-cyan-500/10'
+                          ? 'bg-blue-950/50 border-sky-400 text-white shadow-md shadow-blue-500/20'
                           : 'bg-slate-950/50 border-slate-800/90 text-slate-300 hover:border-slate-700'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-semibold text-sm">{type.name}</span>
                         {isSelected && (
-                          <div className="w-5 h-5 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center">
+                          <div className="w-5 h-5 rounded-full bg-sky-400 text-slate-950 flex items-center justify-center">
                             <Check className="w-3.5 h-3.5" />
                           </div>
                         )}
                       </div>
                       <p className="text-xs text-slate-400 mb-3">{type.desc}</p>
-                      <div className="text-xs font-mono font-semibold text-cyan-400">
+                      <div className="text-xs font-mono font-semibold text-sky-400">
                         Mulai {formatRupiah(type.basePrice)}
                       </div>
                     </button>
@@ -239,7 +224,7 @@ export default function ProjectCalculator() {
             {/* Step 2: Add-ons */}
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-7">
               <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 text-xs font-extrabold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">
                   2
                 </span>
                 <span>Modul Tambahan & Integrasi</span>
@@ -257,14 +242,14 @@ export default function ProjectCalculator() {
                       onClick={() => toggleAddon(addon.id)}
                       className={`cursor-pointer p-4 rounded-xl border transition-all flex items-start gap-3 ${
                         isChecked
-                          ? 'bg-cyan-950/30 border-cyan-500/70 text-white'
+                          ? 'bg-blue-950/40 border-sky-400/70 text-white shadow-sm shadow-blue-500/10'
                           : 'bg-slate-950/40 border-slate-800 text-slate-300 hover:border-slate-700'
                       }`}
                     >
                       <div
                         className={`w-5 h-5 rounded-md mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
                           isChecked
-                            ? 'bg-cyan-500 text-slate-950'
+                            ? 'bg-sky-400 text-slate-950'
                             : 'border border-slate-700 bg-slate-900'
                         }`}
                       >
@@ -274,7 +259,7 @@ export default function ProjectCalculator() {
                       <div className="flex-1">
                         <div className="text-xs font-semibold text-white mb-0.5">{addon.name}</div>
                         <div className="text-[11px] text-slate-400 mb-1.5">{addon.desc}</div>
-                        <div className="text-xs font-mono text-cyan-400">
+                        <div className="text-xs font-mono text-sky-400">
                           +{formatRupiah(addon.price)}
                         </div>
                       </div>
@@ -288,10 +273,10 @@ export default function ProjectCalculator() {
 
           {/* Summary Sticky Card (4 cols) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/40 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-cyan-500/10">
+            <div className="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-blue-500/50 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-blue-500/15">
               
               <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                <span className="text-xs font-mono uppercase tracking-wider text-cyan-400">
+                <span className="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">
                   Ringkasan Estimasi
                 </span>
                 <span className="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 font-mono">
@@ -313,8 +298,8 @@ export default function ProjectCalculator() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 text-cyan-300 font-medium">
-                  <Clock className="w-4 h-4 text-cyan-400" />
+                <div className="flex items-center gap-2 pt-2 text-sky-300 font-medium">
+                  <Clock className="w-4 h-4 text-sky-400" />
                   <span>Estimasi Pengerjaan: ± {days} Hari Kerja</span>
                 </div>
               </div>
@@ -322,7 +307,7 @@ export default function ProjectCalculator() {
               {/* Total Calculation */}
               <div className="py-5">
                 <div className="text-xs text-slate-400 mb-1">Perkiraan Investasi:</div>
-                <div className="text-3xl font-extrabold text-white tracking-tight bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                <div className="text-3xl font-extrabold text-white tracking-tight bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
                   {formatRupiah(total)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">
@@ -335,7 +320,7 @@ export default function ProjectCalculator() {
                 href={generateWhatsAppMessage()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/25 transition-all active:scale-[0.98]"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98]"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Kirim Spek ke WhatsApp</span>

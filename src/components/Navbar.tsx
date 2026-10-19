@@ -28,27 +28,27 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#0b0f19]/80 backdrop-blur-lg border-b border-slate-800/80 shadow-lg shadow-black/20 py-3'
+          ? 'bg-[#080d1a]/85 backdrop-blur-lg border-b border-slate-800/80 shadow-lg shadow-black/25 py-3'
           : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Brand Logo */}
+          {/* Brand Logo with Official Instagram Identity */}
           <a href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 p-[1.5px] shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all">
-              <div className="w-full h-full bg-[#0b0f19] rounded-[10px] flex items-center justify-center">
-                <span className="font-extrabold text-lg tracking-wider bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                  Z
-                </span>
-              </div>
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-blue-500/25 border border-sky-400/40 group-hover:border-sky-300 transition-all">
+              <img
+                src="/zag-logo.jpg"
+                alt="ZAG Digital Indonesia Logo"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-xl tracking-tight text-white group-hover:text-cyan-400 transition-colors">
-                  ZAG<span className="text-cyan-400">.</span>DIGITAL
+                <span className="font-extrabold text-xl tracking-tight text-white group-hover:text-sky-300 transition-colors">
+                  ZAG<span className="text-sky-400">.</span>DIGITAL
                 </span>
-                <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/50">
+                <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-blue-950 text-sky-300 border border-blue-800/60 font-mono">
                   ID
                 </span>
               </div>
@@ -68,7 +68,7 @@ export default function Navbar() {
               >
                 {link.name}
                 {link.badge && (
-                  <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-500/30">
                     {link.badge}
                   </span>
                 )}
@@ -92,7 +92,7 @@ export default function Navbar() {
               href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=Halo%20ZAG%20Digital,%20saya%20tertarik%20untuk%20konsultasi%20pengembangan%20sistem/website.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/30 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-md shadow-blue-500/25 hover:shadow-blue-500/40 transition-all active:scale-[0.98]"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Konsultasi Gratis</span>
@@ -105,7 +105,7 @@ export default function Navbar() {
               href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+              className="p-2 rounded-lg bg-blue-500/10 text-sky-400 border border-blue-500/20"
             >
               <MessageSquare className="w-4 h-4" />
             </a>
@@ -122,7 +122,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0b0f19]/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-4 pb-6 mt-3 animate-in fade-in slide-in-from-top-4">
+        <div className="md:hidden bg-[#080d1a]/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-4 pb-6 mt-3 animate-in fade-in slide-in-from-top-4">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
@@ -133,7 +133,7 @@ export default function Navbar() {
               >
                 <span>{link.name}</span>
                 {link.badge ? (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-500/30">
                     {link.badge}
                   </span>
                 ) : (
@@ -157,7 +157,7 @@ export default function Navbar() {
                 href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=Halo%20ZAG%20Digital,%20saya%20ingin%20konsultasi%20proyek.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-white font-semibold text-sm shadow-lg shadow-blue-500/25"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Chat WhatsApp Kami</span>
