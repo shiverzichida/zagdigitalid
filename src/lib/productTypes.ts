@@ -111,6 +111,7 @@ export const SUGGESTED_CATEGORIES = [
   'Keamanan, Absensi & Smart School',
   'Jasa IT & Digitalisasi Sekolah',
   'Kebutuhan Rutin & Operasional',
+  'Sarana & Prasarana Sekolah',
   'Komputer & Laptop',
   'Lainnya',
 ];
