@@ -57,6 +57,8 @@ export default function ProductCatalog({
   const [errorMsg, setErrorMsg] = useState(initialError);
   const [brokenImages, setBrokenImages] = useState<Record<number, boolean>>({});
   const isFirstRender = useRef(true);
+  const abortRef = useRef<AbortController | null>(null);
+  const reqSeqRef = useRef(0);
 
   const totalAllProducts = categories.reduce((sum, c) => sum + c.count, 0);
   const hasActiveFilters =
@@ -69,7 +71,18 @@ export default function ProductCatalog({
     return () => window.clearTimeout(timer);
   }, [searchInput]);
 
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
   const fetchProducts = async (targetPage: number) => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const reqId = ++reqSeqRef.current;
+
     setLoading(true);
     setErrorMsg('');
     try {
@@ -81,8 +94,11 @@ export default function ProductCatalog({
       if (selectedCategory !== 'all') params.set('category', selectedCategory);
       if (selectedStock !== 'all') params.set('stock', selectedStock);
 
-      const res = await fetch(`/api/products?${params.toString()}`);
+      const res = await fetch(`/api/products?${params.toString()}`, {
+        signal: controller.signal,
+      });
       const data = await res.json().catch(() => null);
+      if (reqId !== reqSeqRef.current) return;
       if (!res.ok || !data?.ok) {
         throw new Error(data?.error || 'Gagal memuat produk dari server.');
       }
@@ -95,13 +111,17 @@ export default function ProductCatalog({
         setCategories(data.categories);
       }
     } catch (err: unknown) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      if (reqId !== reqSeqRef.current) return;
       setErrorMsg(
         err instanceof Error
           ? err.message
           : 'Terjadi gangguan koneksi saat memuat katalog.'
       );
     } finally {
-      setLoading(false);
+      if (reqId === reqSeqRef.current) {
+        setLoading(false);
+      }
     }
   };
 
@@ -263,13 +283,38 @@ export default function ProductCatalog({
           </div>
         </div>
 
-        {/* Result summary */}
+        {/* Result summary & active filter pills */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-1">
-          <span>
-            Menampilkan <strong className="text-slate-200">{items.length}</strong> dari{' '}
-            <strong className="text-slate-200">{total}</strong> produk
-            {selectedCategory !== 'all' ? ` pada kategori "${selectedCategory}"` : ''}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span>
+              Menampilkan <strong className="text-slate-200">{items.length}</strong> dari{' '}
+              <strong className="text-slate-200">{total}</strong> produk
+              {selectedCategory !== 'all' ? ` pada kategori "${selectedCategory}"` : ''}
+            </span>
+            {selectedStock !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setSelectedStock('all')}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-200 font-medium hover:bg-sky-500/25"
+              >
+                <span>Status: {STOCK_STATUS_LABELS[selectedStock]}</span>
+                <span aria-hidden="true">×</span>
+              </button>
+            )}
+            {debouncedQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput('');
+                  setDebouncedQuery('');
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/40 text-sky-200 font-medium hover:bg-blue-500/25"
+              >
+                <span>Cari: &ldquo;{debouncedQuery}&rdquo;</span>
+                <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </div>
           {loading && (
             <span className="inline-flex items-center gap-1.5 text-sky-300 font-medium">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
