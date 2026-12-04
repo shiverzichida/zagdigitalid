@@ -38,7 +38,10 @@ export const GET: APIRoute = async ({ url, cookies }) => {
       pageSize,
       includeUnpublished,
     });
-    return jsonResponse({ ok: true, ...result }, 200);
+    const cacheHeader = includeUnpublished
+      ? 'no-store'
+      : 'public, s-maxage=60, stale-while-revalidate=300';
+    return jsonResponse({ ok: true, ...result }, 200, cacheHeader);
   } catch (err) {
     console.error('[api/products GET] error:', err instanceof Error ? err.message : err);
     return jsonResponse(

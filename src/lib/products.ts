@@ -289,25 +289,27 @@ export async function listProducts(params: ListProductsParams = {}): Promise<Pro
       break;
   }
 
-  const countRes = await query<{ total: string }>(
-    `SELECT COUNT(*)::text AS total FROM products ${whereSql}`,
-    values
-  );
+  const offset = (requestedPage - 1) * pageSize;
+  const listValues = [...values, pageSize, offset];
+  const catWhere = includeUnpublished ? '' : 'WHERE is_published = TRUE';
+
+  const [countRes, rowsRes, catRes] = await Promise.all([
+    query<{ total: string }>(
+      `SELECT COUNT(*)::text AS total FROM products ${whereSql}`,
+      values
+    ),
+    query<RawProductRow>(
+      `SELECT * FROM products ${whereSql} ORDER BY ${orderSql} LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
+      listValues
+    ),
+    query<{ name: string; count: string }>(
+      `SELECT category AS name, COUNT(*)::text AS count FROM products ${catWhere} GROUP BY category ORDER BY COUNT(*) DESC, category ASC`
+    ),
+  ]);
+
   const total = Number(countRes.rows[0]?.total || 0);
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const page = Math.min(requestedPage, totalPages);
-  const offset = (page - 1) * pageSize;
-
-  const listValues = [...values, pageSize, offset];
-  const rowsRes = await query<RawProductRow>(
-    `SELECT * FROM products ${whereSql} ORDER BY ${orderSql} LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
-    listValues
-  );
-
-  const catWhere = includeUnpublished ? '' : 'WHERE is_published = TRUE';
-  const catRes = await query<{ name: string; count: string }>(
-    `SELECT category AS name, COUNT(*)::text AS count FROM products ${catWhere} GROUP BY category ORDER BY COUNT(*) DESC, category ASC`
-  );
 
   const categories: ProductCategoryCount[] = catRes.rows.map((r) => ({
     name: r.name || 'Lainnya',

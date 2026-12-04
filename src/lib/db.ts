@@ -27,6 +27,7 @@ export function getPool(): Pool {
     max: 3,
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 8000,
+    keepAlive: true,
     ssl: useSsl ? { rejectUnauthorized: false } : false,
   });
 
