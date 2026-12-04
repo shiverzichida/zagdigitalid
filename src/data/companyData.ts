@@ -257,7 +257,7 @@ export const FAQS = [
   },
   {
     q: "Bagaimana alur pembayaran proyek di ZAG Digital?",
-    a: "Kami menggunakan skema milestone yang aman dan transparan: Down Payment (DP) 40-50% di awal untuk kick-off, termin progres development, dan pelunasan saat sistem siap go-live dengan invoice resmi CV IT Konsultan."
+    a: "Kami menggunakan skema milestone yang aman dan transparan: Down Payment (DP) 40-50% di awal untuk kick-off, termin progres development, dan pelunasan saat sistem siap go-live dengan invoice resmi ZAG Digital Indonesia."
   },
   {
     q: "Apakah ZAG Digital juga menyediakan domain, server, dan email bisnis?",

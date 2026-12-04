@@ -311,7 +311,7 @@ export default function ProjectCalculator() {
                   {formatRupiah(total)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">
-                  *Termasuk garansi 30 hari pemeliharaan minor & invoice resmi CV IT Konsultan.
+                  *Termasuk garansi 30 hari pemeliharaan minor & invoice resmi ZAG Digital.
                 </div>
               </div>
 

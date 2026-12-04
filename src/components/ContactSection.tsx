@@ -188,7 +188,7 @@ export default function ContactSection() {
                 <span>Purna Jual Terjamin</span>
               </div>
               <p className="leading-relaxed text-slate-300">
-                Setiap invoice dan kesepakatan dilindungi kontrak kerja sama resmi CV IT Konsultan, lengkap dengan rincian serah terima kode dan panduan penggunaan sistem.
+                Setiap invoice dan kesepakatan dilindungi kontrak kerja sama resmi ZAG Digital Indonesia, lengkap dengan rincian serah terima kode dan panduan penggunaan sistem.
               </p>
             </div>
 

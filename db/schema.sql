@@ -3,7 +3,7 @@
 
 CREATE TABLE IF NOT EXISTS store_settings (
   id INTEGER PRIMARY KEY CHECK (id = 1),
-  store_name TEXT NOT NULL DEFAULT 'ZAG Digital Indonesia (CV IT Konsultan)',
+  store_name TEXT NOT NULL DEFAULT 'ZAG Digital Indonesia',
   store_tagline TEXT NOT NULL DEFAULT 'Penyedia Perangkat IT, Komputer & Solusi Digital Sekolah',
   store_location TEXT NOT NULL DEFAULT 'Indonesia',
   store_siplah_url TEXT NOT NULL DEFAULT '',

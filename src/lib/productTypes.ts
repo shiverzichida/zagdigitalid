@@ -98,7 +98,7 @@ export interface ProductInput {
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   id: 1,
-  store_name: 'ZAG Digital Indonesia (CV IT Konsultan)',
+  store_name: 'ZAG Digital Indonesia',
   store_tagline: 'Penyedia Perangkat IT, Komputer & Solusi Digital Sekolah',
   store_location: 'Indonesia',
   store_siplah_url: '',
