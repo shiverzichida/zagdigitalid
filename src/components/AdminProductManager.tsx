@@ -720,15 +720,17 @@ export default function AdminProductManager({
                   <span>Preview</span>
                 </a>
 
-                <a
-                  href={p.siplah_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                >
-                  <span>SIPLah</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                {p.siplah_url && (
+                  <a
+                    href={p.siplah_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  >
+                    <span>SIPLah</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -953,14 +955,13 @@ export default function AdminProductManager({
 
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Link Produk di SIPLah TokoLadang <span className="text-sky-400">*</span>
+                    Link Produk di SIPLah TokoLadang (Opsional)
                   </label>
                   <input
                     type="url"
-                    required
                     value={form.siplah_url}
                     onChange={(e) => setForm({ ...form, siplah_url: e.target.value })}
-                    placeholder="https://siplah.tokoladang.co.id/p/nama-produk.123456"
+                    placeholder="https://siplah.tokoladang.co.id/p/nama-produk.123456 (boleh dikosongkan dulu)"
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                   />
                 </div>

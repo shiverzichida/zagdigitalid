@@ -479,15 +479,31 @@ export default function ProductCatalog({
                       >
                         Lihat Detail
                       </a>
-                      <a
-                        href={product.siplah_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-xs font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-                      >
-                        <span>SIPLah</span>
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                      </a>
+                      {product.siplah_url ? (
+                        <a
+                          href={product.siplah_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-xs font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                        >
+                          <span>SIPLah</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      ) : (
+                        <a
+                          href={`https://wa.me/${storeSettings.whatsapp_number}?text=${encodeURIComponent(
+                            `Halo ZAG Digital, saya ingin menanyakan produk "${product.name}" (${formatRupiah(
+                              product.price_incl_tax
+                            )}) untuk pengadaan SIPLah.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                          <span>Tanya WA</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>

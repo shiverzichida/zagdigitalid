@@ -107,13 +107,11 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
 };
 
 export const SUGGESTED_CATEGORIES = [
+  'Perangkat IT, Lab & ANBK',
+  'Keamanan, Absensi & Smart School',
+  'Jasa IT & Digitalisasi Sekolah',
+  'Kebutuhan Rutin & Operasional',
   'Komputer & Laptop',
-  'Perangkat Jaringan',
-  'Printer & Scanner',
-  'Proyektor & Audio Visual',
-  'Hardware IoT & Keamanan',
-  'Software & Sistem Informasi',
-  'ATK & Perlengkapan Kantor',
   'Lainnya',
 ];
 

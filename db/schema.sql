@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS products (
   description TEXT NOT NULL DEFAULT '',
   image_url TEXT NOT NULL DEFAULT '',
   gallery_urls JSONB NOT NULL DEFAULT '[]'::jsonb,
-  siplah_url TEXT NOT NULL,
+  siplah_url TEXT NOT NULL DEFAULT '',
   is_featured BOOLEAN NOT NULL DEFAULT FALSE,
   is_published BOOLEAN NOT NULL DEFAULT TRUE,
   sort_order INTEGER NOT NULL DEFAULT 0,

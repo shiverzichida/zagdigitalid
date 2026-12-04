@@ -106,7 +106,7 @@ const productJsonLd = product
         '@type': 'Offer',
         priceCurrency: 'IDR',
         price: product.price_incl_tax,
-        url: product.siplah_url,
+        ...(product.siplah_url ? { url: product.siplah_url } : {}),
         availability:
           product.stock_status === 'out_of_stock'
             ? 'https://schema.org/OutOfStock'
@@ -295,29 +295,45 @@ const productJsonLd = product
 
                 {/* Primary CTAs */}
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                  <a
-                    href={product.siplah_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-                  >
-                    <span>Beli di SIPLah TokoLadang</span>
-                    <ExternalLink className="w-4 h-4 shrink-0" />
-                  </a>
+                  {product.siplah_url ? (
+                    <>
+                      <a
+                        href={product.siplah_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                      >
+                        <span>Beli di SIPLah TokoLadang</span>
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
 
-                  <a
-                    href={productWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-                  >
-                    <MessageSquare className="w-4 h-4 shrink-0" />
-                    <span>Tanya via WhatsApp</span>
-                  </a>
+                      <a
+                        href={productWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                      >
+                        <MessageSquare className="w-4 h-4 shrink-0" />
+                        <span>Tanya via WhatsApp</span>
+                      </a>
+                    </>
+                  ) : (
+                    <a
+                      href={productWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-900/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    >
+                      <MessageSquare className="w-4 h-4 shrink-0" />
+                      <span>Pesan / Minta Link SIPLah via WhatsApp</span>
+                    </a>
+                  )}
                 </div>
 
                 <p class="text-xs text-slate-400 leading-relaxed">
-                  Transaksi pengadaan satuan pendidikan (Dana BOS) dilakukan langsung melalui halaman resmi produk ini di SIPLah TokoLadang.
+                  {product.siplah_url
+                    ? 'Transaksi pengadaan satuan pendidikan (Dana BOS) dilakukan langsung melalui halaman resmi produk ini di SIPLah TokoLadang.'
+                    : 'Produk tersedia untuk pengadaan SIPLah TokoLadang area Kota Pontianak & Kalimantan Barat. Hubungi tim kami via WhatsApp untuk permintaan penawaran atau tautan produk SIPLah.'}
                 </p>
               </div>
             </div>

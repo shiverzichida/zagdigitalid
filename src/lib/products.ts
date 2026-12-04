@@ -399,9 +399,14 @@ export function validateProductInput(
   }
 
   const rawSiplahUrl = typeof raw.siplah_url === 'string' ? raw.siplah_url.trim() : '';
-  const siplahUrl = sanitizeHttpUrl(rawSiplahUrl);
-  if (!siplahUrl) {
-    errors.siplah_url = 'Link produk SIPLah TokoLadang wajib diisi dengan URL http/https yang valid.';
+  let siplahUrl = '';
+  if (rawSiplahUrl) {
+    const safeSiplah = sanitizeHttpUrl(rawSiplahUrl);
+    if (!safeSiplah) {
+      errors.siplah_url = 'Link produk SIPLah TokoLadang harus diawali http:// atau https://.';
+    } else {
+      siplahUrl = safeSiplah;
+    }
   }
 
   const priceNum = Number(raw.price_incl_tax);
@@ -501,7 +506,7 @@ export function validateProductInput(
       description: typeof raw.description === 'string' ? raw.description.trim() : '',
       image_url: imageUrl,
       gallery_urls: galleryUrls,
-      siplah_url: siplahUrl!,
+      siplah_url: siplahUrl,
       is_featured: Boolean(raw.is_featured),
       is_published: raw.is_published !== false,
       sort_order: Number.isFinite(Number(raw.sort_order)) ? Math.trunc(Number(raw.sort_order)) : 0,
