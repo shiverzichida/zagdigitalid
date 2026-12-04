@@ -12,6 +12,12 @@ export const GET: APIRoute = async () => {
       priority: '1.0'
     },
     {
+      url: `${baseUrl}/product`,
+      lastmod: '2026-12-04T16:00:00+07:00',
+      changefreq: 'daily',
+      priority: '0.9'
+    },
+    {
       url: `${baseUrl}/blog`,
       lastmod: '2026-10-06T16:00:00+07:00',
       changefreq: 'daily',

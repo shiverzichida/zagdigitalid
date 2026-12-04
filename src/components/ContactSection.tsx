@@ -41,7 +41,22 @@ export default function ContactSection() {
     setErrorMsg('');
 
     try {
-      if (isSupabaseConfigured) {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          project_type: formData.project_type,
+          estimated_budget: formData.estimated_budget,
+          message: formData.message,
+        }),
+      });
+
+      const payload = await res.json().catch(() => null);
+      if ((!res.ok || payload?.isDemo) && isSupabaseConfigured) {
         await submitInquiry({
           name: formData.name,
           email: formData.email,
@@ -56,7 +71,7 @@ export default function ContactSection() {
       setSubmitted(true);
       // Seamlessly launch WhatsApp with structured proposal
       window.open(getDirectWhatsAppUrl(), '_blank');
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
       window.open(getDirectWhatsAppUrl(), '_blank');
       setSubmitted(true);

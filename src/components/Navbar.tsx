@@ -6,8 +6,10 @@ import { COMPANY_INFO } from '../data/companyData';
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pathname, setPathname] = useState('');
 
   useEffect(() => {
+    setPathname(window.location.pathname);
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
@@ -18,9 +20,9 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Layanan', href: '/#services' },
     { name: 'Portofolio', href: '/#portfolio' },
-    { name: 'Keunggulan', href: '/#why-us' },
+    { name: 'Toko SIPLah', href: '/product', activeMatch: '/product' },
     { name: 'Kalkulator', href: '/#calculator', badge: 'Interactive' },
-    { name: 'Blog', href: '/blog' },
+    { name: 'Blog', href: '/blog', activeMatch: '/blog' },
     { name: 'FAQ', href: '/#faq' },
   ];
 
@@ -59,21 +61,28 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2 bg-slate-900/60 border border-slate-800/80 rounded-full px-4 py-1.5 shadow-inner">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="relative px-3.5 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all flex items-center gap-1.5"
-              >
-                {link.name}
-                {link.badge && (
-                  <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-500/30">
-                    {link.badge}
-                  </span>
-                )}
-              </a>
-            ))}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 bg-slate-900/60 border border-slate-800/80 rounded-full px-3.5 py-1.5 shadow-inner">
+            {navLinks.map((link) => {
+              const isActive = Boolean(link.activeMatch && pathname.startsWith(link.activeMatch));
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-all flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    isActive
+                      ? 'bg-blue-600/30 text-sky-200 border border-sky-400/40'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                  }`}
+                >
+                  {link.name}
+                  {link.badge && (
+                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-500/30">
+                      {link.badge}
+                    </span>
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop Right Actions */}
@@ -124,23 +133,30 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#080d1a]/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-4 pb-6 mt-3 animate-in fade-in slide-in-from-top-4">
           <div className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800/80 hover:text-white font-medium flex items-center justify-between"
-              >
-                <span>{link.name}</span>
-                {link.badge ? (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-500/30">
-                    {link.badge}
-                  </span>
-                ) : (
-                  <ArrowRight className="w-4 h-4 text-slate-600" />
-                )}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = Boolean(link.activeMatch && pathname.startsWith(link.activeMatch));
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`min-h-[44px] px-4 py-2.5 rounded-lg font-medium flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    isActive
+                      ? 'bg-blue-950/80 text-sky-200 border border-sky-500/30'
+                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  {link.badge ? (
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-sky-300 border border-blue-500/30">
+                      {link.badge}
+                    </span>
+                  ) : (
+                    <ArrowRight className="w-4 h-4 text-slate-500" />
+                  )}
+                </a>
+              );
+            })}
 
             <div className="pt-4 mt-2 border-t border-slate-800 flex flex-col gap-2">
               <a

@@ -1,0 +1,157 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer.astro';
+import WhatsAppFloating from '../../components/WhatsAppFloating.astro';
+import ProductCatalog from '../../components/ProductCatalog';
+import { getStoreSettings, listProducts } from '../../lib/products';
+import { isDatabaseConfigured } from '../../lib/db';
+import { DEFAULT_STORE_SETTINGS } from '../../lib/productTypes';
+import {
+  ChevronRight,
+  ExternalLink,
+  MapPin,
+  MessageSquare,
+  ShieldCheck,
+  Store,
+} from 'lucide-react';
+
+export const prerender = false;
+
+let storeSettings = DEFAULT_STORE_SETTINGS;
+let initialResult = {
+  items: [],
+  total: 0,
+  page: 1,
+  pageSize: 12,
+  totalPages: 1,
+  categories: [],
+} as Awaited<ReturnType<typeof listProducts>>;
+let initialError = '';
+
+if (!isDatabaseConfigured()) {
+  initialError = 'Koneksi database katalog belum dikonfigurasi di server.';
+} else {
+  try {
+    const [settings, catalog] = await Promise.all([
+      getStoreSettings(),
+      listProducts({ page: 1, pageSize: 12 }),
+    ]);
+    storeSettings = settings;
+    initialResult = catalog;
+  } catch (err) {
+    console.error('[product/index.astro] SSR load error:', err instanceof Error ? err.message : err);
+    initialError = 'Gagal terhubung ke database produk VPS. Silakan muat ulang halaman.';
+  }
+}
+
+const whatsappStoreUrl = `https://wa.me/${storeSettings.whatsapp_number}?text=${encodeURIComponent(
+  'Halo ZAG Digital, saya ingin konsultasi pengadaan produk melalui SIPLah TokoLadang.'
+)}`;
+---
+
+<Layout
+  title={`Katalog Produk SIPLah | ${storeSettings.store_name}`}
+  description={`Katalog resmi ${storeSettings.store_name} untuk pengadaan barang dan jasa melalui SIPLah TokoLadang. Setiap produk terhubung langsung ke halaman produk resmi di SIPLah TokoLadang.`}
+  canonicalUrl="https://www.zagdigitalid.com/product"
+>
+  <Navbar client:load />
+
+  <main class="pt-28 pb-20 flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* Breadcrumb */}
+      <nav
+        aria-label="Breadcrumb"
+        class="flex items-center gap-2 text-xs text-slate-400 overflow-x-auto whitespace-nowrap pb-1"
+      >
+        <a
+          href="/"
+          class="hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
+        >
+          Beranda
+        </a>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+        <span class="text-sky-300 font-medium">Toko SIPLah ZAG Digital</span>
+      </nav>
+
+      {/* Official Store Header Card */}
+      <section class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-6 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex items-start sm:items-center gap-4 min-w-0">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-sky-400/40 shrink-0 bg-slate-950">
+              <img
+                src="/zag-logo.jpg"
+                alt={storeSettings.store_name}
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="space-y-1.5 min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blue-950/80 border border-blue-700/50 text-sky-300 text-[11px] font-semibold">
+                <Store className="w-3.5 h-3.5" />
+                <span>Etalase Resmi SIPLah TokoLadang</span>
+              </div>
+
+              <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+                {storeSettings.store_name}
+              </h1>
+
+              <p class="text-sm text-slate-300 leading-relaxed">
+                {storeSettings.store_tagline}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-slate-300">
+                <span class="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                  <span>{storeSettings.store_location}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-300">
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                  <span>Penyedia Badan Hukum (CV IT Konsultan)</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            {storeSettings.store_siplah_url && (
+              <a
+                href={storeSettings.store_siplah_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+              >
+                <span>Kunjungi Toko di SIPLah</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            )}
+            <a
+              href={whatsappStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            >
+              <MessageSquare className="w-4 h-4 shrink-0" />
+              <span>Konsultasi Pengadaan</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Catalog Grid + Sidebar */}
+      <ProductCatalog
+        client:load
+        initialItems={initialResult.items}
+        initialTotal={initialResult.total}
+        initialPage={initialResult.page}
+        initialTotalPages={initialResult.totalPages}
+        initialCategories={initialResult.categories}
+        initialError={initialError}
+        storeSettings={storeSettings}
+      />
+    </div>
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>

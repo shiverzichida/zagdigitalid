@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer.astro';
+import AdminProductManager from '../../components/AdminProductManager';
+import { isAdminRequest } from '../../lib/auth';
+import { getStoreSettings } from '../../lib/products';
+import { isDatabaseConfigured } from '../../lib/db';
+import { DEFAULT_STORE_SETTINGS } from '../../lib/productTypes';
+
+export const prerender = false;
+
+const initialAuthenticated = isAdminRequest(Astro.cookies);
+let initialSettings = DEFAULT_STORE_SETTINGS;
+
+if (isDatabaseConfigured()) {
+  try {
+    initialSettings = await getStoreSettings();
+  } catch (err) {
+    console.error('[admin/product.astro] settings load failed:', err instanceof Error ? err.message : err);
+  }
+}
+---
+
+<Layout
+  title="Admin Produk SIPLah | ZAG Digital Indonesia"
+  description="Halaman manajemen produk SIPLah TokoLadang untuk ZAG Digital Indonesia."
+  canonicalUrl="https://www.zagdigitalid.com/admin/product"
+  noindex={true}
+>
+  <Navbar client:load />
+
+  <main class="pt-28 pb-20 flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AdminProductManager
+        client:load
+        initialAuthenticated={initialAuthenticated}
+        initialSettings={initialSettings}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

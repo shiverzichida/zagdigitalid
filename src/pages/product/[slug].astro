@@ -1,0 +1,484 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer.astro';
+import WhatsAppFloating from '../../components/WhatsAppFloating.astro';
+import ProductGallery from '../../components/ProductGallery';
+import {
+  getProductBySlug,
+  getRelatedProducts,
+  getStoreSettings,
+} from '../../lib/products';
+import { isDatabaseConfigured } from '../../lib/db';
+import { calculateSiplahTax, formatRupiah } from '../../lib/tax';
+import {
+  DEFAULT_STORE_SETTINGS,
+  STOCK_STATUS_LABELS,
+  type Product,
+} from '../../lib/productTypes';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ChevronRight,
+  ExternalLink,
+  MapPin,
+  MessageSquare,
+  Package,
+  ShieldCheck,
+  Store,
+} from 'lucide-react';
+
+export const prerender = false;
+
+const slug = Astro.params.slug || '';
+
+let product: Product | null = null;
+let storeSettings = DEFAULT_STORE_SETTINGS;
+let relatedProducts: Product[] = [];
+let dbError = '';
+
+if (!isDatabaseConfigured()) {
+  dbError = 'Koneksi database katalog belum dikonfigurasi.';
+  Astro.response.status = 503;
+} else {
+  try {
+    const [found, settings] = await Promise.all([
+      getProductBySlug(slug),
+      getStoreSettings(),
+    ]);
+    product = found;
+    storeSettings = settings;
+    if (found) {
+      relatedProducts = await getRelatedProducts(found.category, found.id, 4);
+    } else {
+      Astro.response.status = 404;
+    }
+  } catch (err) {
+    console.error('[product/[slug].astro] SSR error:', err instanceof Error ? err.message : err);
+    dbError = 'Gagal memuat detail produk dari database.';
+    Astro.response.status = 500;
+  }
+}
+
+const tax = product
+  ? calculateSiplahTax(product.price_incl_tax, {
+      isTaxInclusive: product.is_tax_inclusive,
+      dppNilaiLain: product.dpp_nilai_lain,
+      ppnAmount: product.ppn_amount,
+      dppPph: product.dpp_pph,
+    })
+  : null;
+
+const specRows: Array<{ label: string; value: string }> = product
+  ? [
+      { label: 'Jenis', value: product.item_type || 'Non Buku' },
+      { label: 'Ketersediaan', value: STOCK_STATUS_LABELS[product.stock_status] },
+      { label: 'Satuan', value: product.unit || 'Unit' },
+      ...(product.brand ? [{ label: 'Merek', value: product.brand }] : []),
+      ...(product.sku ? [{ label: 'SKU / Kode Produk', value: product.sku }] : []),
+      ...(product.weight_grams != null
+        ? [{ label: 'Berat', value: `${product.weight_grams} g` }]
+        : []),
+      ...(product.dimensions ? [{ label: 'Dimensi', value: product.dimensions }] : []),
+      ...(product.warranty ? [{ label: 'Garansi', value: product.warranty }] : []),
+      ...product.specs,
+    ]
+  : [];
+
+const productWhatsappUrl = product
+  ? `https://wa.me/${storeSettings.whatsapp_number}?text=${encodeURIComponent(
+      `Halo ZAG Digital, saya tertarik dengan produk "${product.name}" (${formatRupiah(
+        product.price_incl_tax
+      )}) di katalog SIPLah.`
+    )}`
+  : '#';
+
+const productJsonLd = product
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: product.description || product.name,
+      category: product.category,
+      ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
+      ...(product.image_url ? { image: [product.image_url, ...product.gallery_urls] } : {}),
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'IDR',
+        price: product.price_incl_tax,
+        url: product.siplah_url,
+        availability:
+          product.stock_status === 'out_of_stock'
+            ? 'https://schema.org/OutOfStock'
+            : product.stock_status === 'pre_order'
+              ? 'https://schema.org/PreOrder'
+              : 'https://schema.org/InStock',
+      },
+    }
+  : undefined;
+---
+
+<Layout
+  title={
+    product
+      ? `${product.name} | Katalog SIPLah ${storeSettings.store_name}`
+      : `Produk Tidak Ditemukan | ${storeSettings.store_name}`
+  }
+  description={
+    product
+      ? `${product.name} (${formatRupiah(product.price_incl_tax)}) tersedia di katalog SIPLah ${storeSettings.store_name}.`
+      : 'Produk yang Anda cari tidak tersedia di katalog ZAG Digital.'
+  }
+  canonicalUrl={`https://www.zagdigitalid.com/product/${slug}`}
+  noindex={!product}
+  image={product?.image_url || undefined}
+  jsonLd={productJsonLd}
+>
+  <Navbar client:load />
+
+  <main class="pt-28 pb-20 flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      {!product ? (
+        <div class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-8 sm:p-12 text-center space-y-5 max-w-2xl mx-auto">
+          <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center mx-auto text-slate-300">
+            <Package className="w-7 h-7" />
+          </div>
+          <div class="space-y-2">
+            <h1 class="text-2xl font-bold text-white">
+              {dbError ? 'Katalog Sedang Bermasalah' : 'Produk Tidak Ditemukan'}
+            </h1>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              {dbError
+                ? dbError
+                : 'Produk yang Anda buka mungkin sudah dihapus atau belum dipublikasikan di katalog ZAG Digital.'}
+            </p>
+          </div>
+          <div class="pt-2">
+            <a
+              href="/product"
+              class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Kembali ke Katalog SIPLah</span>
+            </a>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            class="flex items-center gap-2 text-xs text-slate-400 overflow-x-auto whitespace-nowrap pb-1"
+          >
+            <a
+              href="/"
+              class="hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
+            >
+              Beranda
+            </a>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+            <a
+              href="/product"
+              class="hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
+            >
+              Toko SIPLah
+            </a>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+            <span class="text-slate-300">{product.category}</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+            <span class="text-sky-300 font-medium truncate max-w-xs">{product.name}</span>
+          </nav>
+
+          {/* Main Product Split Card */}
+          <section class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-5 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left: Gallery */}
+              <div class="lg:col-span-5 min-w-0">
+                <ProductGallery
+                  client:load
+                  name={product.name}
+                  mainImage={product.image_url}
+                  galleryImages={product.gallery_urls}
+                  stockStatus={product.stock_status}
+                />
+              </div>
+
+              {/* Right: Title, SIPLah Pricing & Tax Breakdown, Attributes, CTAs */}
+              <div class="lg:col-span-7 min-w-0 space-y-6">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="px-2.5 py-1 rounded-md bg-blue-950/80 border border-blue-800/60 text-sky-300 font-semibold">
+                      {product.category}
+                    </span>
+                    {product.brand && (
+                      <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-200 font-medium">
+                        Merek: {product.brand}
+                      </span>
+                    )}
+                    {product.sku && (
+                      <span class="font-mono text-slate-400">SKU: {product.sku}</span>
+                    )}
+                  </div>
+
+                  <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                    {product.name}
+                  </h1>
+                </div>
+
+                {/* SIPLah Price & Tax Breakdown Box */}
+                <div class="rounded-2xl overflow-hidden border border-blue-500/30">
+                  <div class="bg-blue-950/70 px-5 py-4 border-b border-blue-500/20">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-sky-300 font-mono">
+                      {formatRupiah(product.price_incl_tax)}
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1">
+                      {product.is_tax_inclusive
+                        ? '*Harga termasuk pajak'
+                        : '*Harga belum termasuk pajak'}
+                    </p>
+                  </div>
+
+                  {product.is_tax_inclusive && tax && (
+                    <div class="bg-slate-950/80 px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div>
+                        <div class="text-[11px] text-slate-400">DPP Nilai Lain</div>
+                        <div class="text-sm font-bold text-slate-100 font-mono mt-0.5">
+                          {formatRupiah(tax.dppNilaiLain)}
+                        </div>
+                      </div>
+                      <div>
+                        <div class="text-[11px] text-slate-400">PPN 12%</div>
+                        <div class="text-sm font-bold text-slate-100 font-mono mt-0.5">
+                          {formatRupiah(tax.ppnAmount)}
+                        </div>
+                      </div>
+                      <div>
+                        <div class="text-[11px] text-slate-400">DPP PPh</div>
+                        <div class="text-sm font-bold text-slate-100 font-mono mt-0.5">
+                          {formatRupiah(tax.dppPph)}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* 2x2 SIPLah Classification Attributes */}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    product.classification,
+                    product.origin_label,
+                    product.umkm_label,
+                    product.condition_label,
+                  ].map((label) => (
+                    <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-xs font-medium text-slate-200">
+                      <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
+                      <span>{label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Stock Status Line */}
+                <div class="flex flex-wrap items-center gap-3 text-sm pt-1">
+                  <span class="text-slate-400">Status Stok:</span>
+                  {product.stock_status === 'out_of_stock' ? (
+                    <span class="font-bold text-rose-300">Stok Habis</span>
+                  ) : product.stock_status === 'pre_order' ? (
+                    <span class="font-bold text-amber-300">
+                      Pre-Order ({product.unit})
+                    </span>
+                  ) : (
+                    <span class="font-bold text-emerald-300">
+                      Ready Stock ({product.stock_qty} {product.unit})
+                    </span>
+                  )}
+                </div>
+
+                {/* Primary CTAs */}
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <a
+                    href={product.siplah_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                  >
+                    <span>Beli di SIPLah TokoLadang</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+
+                  <a
+                    href={productWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                  >
+                    <MessageSquare className="w-4 h-4 shrink-0" />
+                    <span>Tanya via WhatsApp</span>
+                  </a>
+                </div>
+
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Transaksi pengadaan satuan pendidikan (Dana BOS) dilakukan langsung melalui halaman resmi produk ini di SIPLah TokoLadang.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Store Info Card */}
+          <section class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="w-12 h-12 rounded-xl overflow-hidden border border-sky-400/40 shrink-0 bg-slate-950">
+                <img
+                  src="/zag-logo.jpg"
+                  alt={storeSettings.store_name}
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="min-w-0 space-y-1">
+                <div class="text-sm font-bold text-white truncate">
+                  {storeSettings.store_name}
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
+                  <span class="inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <span>{storeSettings.store_location}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-emerald-300">
+                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    <span>Penyedia Resmi SIPLah</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href="/product"
+                class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              >
+                <Store className="w-3.5 h-3.5 text-sky-400" />
+                <span>Lihat Semua Produk</span>
+              </a>
+              {storeSettings.store_siplah_url && (
+                <a
+                  href={storeSettings.store_siplah_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 border border-sky-500/40 text-xs font-semibold text-sky-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <span>Profil Toko SIPLah</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          </section>
+
+          {/* Spesifikasi Produk & Deskripsi */}
+          <section class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-5 sm:p-7 space-y-6">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 mb-4">
+                Spesifikasi Produk
+              </h2>
+
+              <dl class="divide-y divide-slate-800/70">
+                {specRows.map((row) => (
+                  <div class="py-3 px-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 text-sm">
+                    <dt class="text-slate-400 font-medium">{row.label}</dt>
+                    <dd class="sm:col-span-2 text-slate-100 font-medium break-words">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {product.description && (
+              <div class="pt-2">
+                <h2 class="text-base sm:text-lg font-bold text-white px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 mb-4">
+                  Deskripsi Produk
+                </h2>
+                <div class="px-2 text-sm text-slate-200 leading-relaxed whitespace-pre-line break-words">
+                  {product.description}
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* Related Products */}
+          {relatedProducts.length > 0 && (
+            <section class="pt-4 space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <h2 class="text-xl font-bold text-white">
+                  Produk Lain di Katalog Kami
+                </h2>
+                <a
+                  href="/product"
+                  class="text-xs font-semibold text-sky-300 hover:text-sky-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded px-2 py-1"
+                >
+                  Lihat Semua
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {relatedProducts.map((rel) => {
+                  const relTax = calculateSiplahTax(rel.price_incl_tax, {
+                    isTaxInclusive: rel.is_tax_inclusive,
+                    dppNilaiLain: rel.dpp_nilai_lain,
+                    ppnAmount: rel.ppn_amount,
+                    dppPph: rel.dpp_pph,
+                  });
+                  return (
+                    <article class="flex flex-col rounded-2xl bg-[#0c1428] border border-slate-800/80 hover:border-sky-500/40 transition-all overflow-hidden">
+                      <a
+                        href={`/product/${rel.slug}`}
+                        class="block aspect-square bg-white p-4 overflow-hidden"
+                      >
+                        {rel.image_url ? (
+                          <img
+                            src={rel.image_url}
+                            alt={rel.name}
+                            loading="lazy"
+                            class="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <div class="w-full h-full flex items-center justify-center text-slate-400">
+                            <Package className="w-8 h-8" />
+                          </div>
+                        )}
+                      </a>
+                      <div class="p-4 flex-1 flex flex-col gap-2">
+                        <span class="text-[11px] text-sky-300 font-medium truncate">
+                          {rel.category}
+                        </span>
+                        <h3 class="text-sm font-bold text-white line-clamp-2 leading-snug">
+                          <a
+                            href={`/product/${rel.slug}`}
+                            class="hover:text-sky-300 transition-colors"
+                          >
+                            {rel.name}
+                          </a>
+                        </h3>
+                        <div class="mt-auto pt-2">
+                          <div class="text-base font-extrabold text-sky-300 font-mono">
+                            {formatRupiah(rel.price_incl_tax)}
+                          </div>
+                          {rel.is_tax_inclusive && (
+                            <div class="text-[11px] text-slate-400 font-mono">
+                              DPP nilai lain: {formatRupiah(relTax.dppNilaiLain)}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>
