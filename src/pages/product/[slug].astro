@@ -438,7 +438,7 @@ const productJsonLd = product
                 </a>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
                 {relatedProducts.map((rel) => {
                   const relTax = calculateSiplahTax(rel.price_incl_tax, {
                     isTaxInclusive: rel.is_tax_inclusive,
@@ -447,10 +447,10 @@ const productJsonLd = product
                     dppPph: rel.dpp_pph,
                   });
                   return (
-                    <article class="flex flex-col rounded-2xl bg-[#0c1428] border border-slate-800/80 hover:border-sky-500/40 transition-all overflow-hidden">
+                    <article class="flex flex-col rounded-xl sm:rounded-2xl bg-[#0c1428] border border-slate-800/80 hover:border-sky-500/40 transition-all overflow-hidden">
                       <a
                         href={`/product/${rel.slug}`}
-                        class="block aspect-square bg-white p-4 overflow-hidden"
+                        class="block aspect-square bg-white p-2 sm:p-4 overflow-hidden"
                       >
                         {rel.image_url ? (
                           <img
@@ -465,11 +465,11 @@ const productJsonLd = product
                           </div>
                         )}
                       </a>
-                      <div class="p-4 flex-1 flex flex-col gap-2">
-                        <span class="text-[11px] text-sky-300 font-medium truncate">
+                      <div class="p-2.5 sm:p-4 flex-1 flex flex-col gap-1.5 sm:gap-2">
+                        <span class="text-[10px] sm:text-[11px] text-sky-300 font-medium truncate">
                           {rel.category}
                         </span>
-                        <h3 class="text-sm font-bold text-white line-clamp-2 leading-snug">
+                        <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">
                           <a
                             href={`/product/${rel.slug}`}
                             class="hover:text-sky-300 transition-colors"
@@ -477,12 +477,12 @@ const productJsonLd = product
                             {rel.name}
                           </a>
                         </h3>
-                        <div class="mt-auto pt-2">
-                          <div class="text-base font-extrabold text-sky-300 font-mono">
+                        <div class="mt-auto pt-1.5 sm:pt-2">
+                          <div class="text-sm sm:text-base font-extrabold text-sky-300 font-mono">
                             {formatRupiah(rel.price_incl_tax)}
                           </div>
                           {rel.is_tax_inclusive && (
-                            <div class="text-[11px] text-slate-400 font-mono">
+                            <div class="text-[10px] sm:text-[11px] text-slate-400 font-mono truncate">
                               DPP nilai lain: {formatRupiah(relTax.dppNilaiLain)}
                             </div>
                           )}
