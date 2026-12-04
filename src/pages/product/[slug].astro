@@ -127,12 +127,12 @@ const productJsonLd = product
 <Layout
   title={
     product
-      ? `${product.name} | Katalog SIPLah ${storeSettings.store_name}`
+      ? `${product.name} | SIPLah Pontianak - ${storeSettings.store_name}`
       : `Produk Tidak Ditemukan | ${storeSettings.store_name}`
   }
   description={
     product
-      ? `${product.name} (${formatRupiah(product.price_incl_tax)}) tersedia di katalog SIPLah ${storeSettings.store_name}.`
+      ? `${product.name} (${formatRupiah(product.price_incl_tax)}) untuk pengadaan sekolah SIPLah Kota Pontianak & Kalimantan Barat di ${storeSettings.store_name}.`
       : 'Produk yang Anda cari tidak tersedia di katalog ZAG Digital.'
   }
   canonicalUrl={`https://www.zagdigitalid.com/product/${slug}`}

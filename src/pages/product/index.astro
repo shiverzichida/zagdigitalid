@@ -56,8 +56,8 @@ const whatsappStoreUrl = `https://wa.me/${storeSettings.whatsapp_number}?text=${
 ---
 
 <Layout
-  title={`Katalog Produk SIPLah | ${storeSettings.store_name}`}
-  description={`Katalog resmi ${storeSettings.store_name} untuk pengadaan barang dan jasa melalui SIPLah TokoLadang. Setiap produk terhubung langsung ke halaman produk resmi di SIPLah TokoLadang.`}
+  title={`Katalog Produk SIPLah Pontianak & Kalimantan Barat | ${storeSettings.store_name}`}
+  description={`Katalog resmi ${storeSettings.store_name} di Kota Pontianak untuk pengadaan barang dan jasa sekolah (Dana BOSP/BOS) melalui SIPLah TokoLadang, lengkap dengan simulasi RAB dan faktur pajak.`}
   canonicalUrl="https://www.zagdigitalid.com/product"
 >
   <Navbar client:load />
@@ -106,10 +106,21 @@ const whatsappStoreUrl = `https://wa.me/${storeSettings.whatsapp_number}?text=${
               </p>
 
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-slate-300">
-                <span class="inline-flex items-center gap-1.5">
+                <a
+                  href="https://maps.app.goo.gl/tQsRfMRLFBtVFwys9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 hover:text-sky-300 transition-colors underline decoration-slate-600 underline-offset-4"
+                >
                   <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span>{storeSettings.store_location}</span>
-                </span>
+                  <span>{storeSettings.store_location} (Google Maps)</span>
+                </a>
+                <a
+                  href="/siplah-pontianak"
+                  class="inline-flex items-center gap-1.5 text-sky-300 hover:text-sky-200 transition-colors"
+                >
+                  <span>Panduan Belanja SIPLah Pontianak</span>
+                </a>
                 <span class="inline-flex items-center gap-1.5 text-emerald-300">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                   <span>Penyedia Badan Hukum Resmi</span>

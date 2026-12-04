@@ -284,6 +284,134 @@ Website bukan sekadar brosur online yang pasif; website adalah tenaga penjual ot
 
 **Ingin menguji kecepatan website bisnis Anda saat ini atau berencana membuat website baru berstandar kelas dunia? Konsultasikan bersama ZAG Digital sekarang!**
     `
+  },
+  {
+    slug: 'panduan-pengadaan-laptop-chromebook-lab-anbk-siplah-pontianak',
+    title: 'Panduan Pengadaan Laptop, Chromebook & Lab ANBK via SIPLah di Kota Pontianak',
+    excerpt: 'Checklist teknis bagi sekolah di Pontianak dan Kalimantan Barat sebelum belanja Chromebook, PC All-in-One, MikroTik, dan UPS melalui SIPLah TokoLadang.',
+    category: 'Pengadaan SIPLah',
+    readTime: '5 min baca',
+    publishDate: '5 Desember 2026',
+    isoDate: '2026-12-05T08:00:00+07:00',
+    author: {
+      name: 'Tim Pengadaan ZAG Digital',
+      role: 'SIPLah & School Infrastructure Specialist'
+    },
+    tags: ['SIPLah Pontianak', 'Lab ANBK', 'Chromebook Sekolah', 'Dana BOSP'],
+    gradient: 'from-blue-600/20 via-sky-500/10 to-indigo-500/20',
+    content: `
+Menjelang pelaksanaan Asesmen Nasional Berbasis Komputer (ANBK), banyak sekolah di **Kota Pontianak** dan **Kabupaten Kubu Raya** mempersiapkan peremajaan laboratorium komputer menggunakan anggaran Dana BOSP melalui **SIPLah TokoLadang**.
+
+Agar pengadaan berjalan lancar tanpa kendala teknis saat hari ujian maupun saat pemeriksaan SPJ, perhatikan 4 komponen penting berikut:
+
+---
+
+### 1. Pilih Perangkat Klien yang Tepat: Chromebook atau PC All-in-One
+- **Chromebook (11.6 inci, RAM 4GB):** Hemat daya, booting cepat, dan sangat praktis untuk ruang kelas atau lab ANBK yang membutuhkan mobilitas tinggi.
+- **PC All-in-One (23.8 inci Core i3, SSD 512GB):** Cocok untuk laboratorium komputer permanen sekaligus pekerjaan administrasi tata usaha.
+
+Anda dapat melihat perbandingan harga pasar Pontianak beserta rincian pajaknya di halaman [Katalog Produk SIPLah ZAG Digital](/product).
+
+---
+
+### 2. Jangan Lupakan Router MikroTik, Switch Gigabit & UPS 1200VA
+Ujian online sering terganggu bukan karena laptop rusak, melainkan karena **jaringan Wi-Fi penuh** atau **listrik padam mendadak**. Pastikan pengadaan lab juga menyertakan:
+- **Router MikroTik hEX & Access Point Dual-Band:** Membagi bandwidth khusus untuk jaringan ujian agar tidak terganggu perangkat lain.
+- **UPS 1200VA:** Memberikan cadangan daya bagi server proktor, router, dan komputer utama saat listrik padam.
+
+---
+
+### 3. Gunakan Paket Bundling Siap RKAS
+Untuk mempermudah bendahara sekolah, tersedia [Paket Bundling Lab ANBK di halaman /product](/product) yang sudah menggabungkan unit Chromebook, jaringan, UPS, dan jasa instalasi teknisi lokal di Pontianak.
+
+---
+
+### 4. Siapkan Simulasi RAB Sebelum Checkout
+Sebelum mengajukan persetujuan Kepala Sekolah, gunakan fitur **Simulasi RAB** di katalog kami untuk menghitung subtotal termasuk PPN 12% dan mencetak **Surat Penawaran Harga PDF** secara langsung. Baca juga ringkasan layanan kami di halaman [Penyedia SIPLah Pontianak](/siplah-pontianak).
+    `
+  },
+  {
+    slug: 'cara-hitung-dpp-nilai-lain-ppn-12-persen-belanja-siplah-tokoladang',
+    title: 'Cara Hitung DPP Nilai Lain, PPN 12% & DPP PPh Belanja SIPLah TokoLadang untuk Bendahara BOS',
+    excerpt: 'Penjelasan praktis cara membaca rincian DPP Nilai Lain, PPN 12%, dan DPP PPh pada harga produk SIPLah TokoLadang agar pencatatan SPJ Dana BOSP lebih akurat.',
+    category: 'Pengadaan SIPLah',
+    readTime: '4 min baca',
+    publishDate: '5 Desember 2026',
+    isoDate: '2026-12-05T09:00:00+07:00',
+    author: {
+      name: 'Tim Pengadaan ZAG Digital',
+      role: 'SIPLah & School Infrastructure Specialist'
+    },
+    tags: ['DPP Nilai Lain', 'PPN 12% SIPLah', 'Bendahara BOS', 'SIPLah TokoLadang'],
+    gradient: 'from-sky-500/20 via-blue-600/10 to-cyan-500/20',
+    content: `
+Saat membuka halaman produk di **SIPLah TokoLadang**, Bendahara BOS/BOSP akan melihat satu harga utama berlabel **Harga termasuk pajak**, diikuti tiga angka komponen pajak di bawahnya: **DPP Nilai Lain**, **PPN 12%**, dan **DPP PPh**.
+
+Memahami hubungan ketiga angka tersebut membantu pihak sekolah saat mencocokkan nilai kontrak di ARKAS dan pelaporan pajak pengadaan.
+
+---
+
+### Contoh Perhitungan Riil di SIPLah TokoLadang
+Misalkan harga produk termasuk pajak adalah **Rp 12.765.000**. Sesuai ketentuan PPN 12% dengan DPP Nilai Lain (11/12 dari harga dasar), rincian perhitungannya adalah:
+
+1. **DPP PPh (Dasar Pengenaan Pajak PPh):**
+   Harga termasuk pajak dibagi \`1,11\` = **Rp 11.500.000**.
+2. **DPP Nilai Lain:**
+   \`11/12\` dari DPP PPh = **Rp 10.541.666**.
+3. **PPN 12%:**
+   \`12%\` dikalikan DPP Nilai Lain (setara 11% efektif dari DPP PPh) = **Rp 1.265.000**.
+
+Jika dijumlahkan: **Rp 11.500.000 + Rp 1.265.000 = Rp 12.765.000** (tepat sama dengan harga tayang).
+
+---
+
+### Hitung Otomatis di Katalog ZAG Digital
+Seluruh produk barang dan jasa di [Katalog SIPLah ZAG Digital](/product) sudah dilengkapi kalkulator pajak otomatis yang menampilkan rincian **DPP Nilai Lain**, **PPN 12%**, dan **DPP PPh** di setiap halaman produk maupun di rekap **Simulasi RAB PDF**.
+
+Jika sekolah Anda di Kota Pontianak membutuhkan estimasi penawaran untuk penyusunan RKAS, silakan kunjungi halaman [SIPLah Pontianak](/siplah-pontianak) atau pilih produk langsung di katalog.
+    `
+  },
+  {
+    slug: 'daftar-kebutuhan-pengadaan-sekolah-cctv-absensi-website-bosp-pontianak',
+    title: 'Daftar Kebutuhan Pengadaan Sekolah (CCTV, Absensi Face ID & Website .sch.id) Dana BOSP Pontianak',
+    excerpt: 'Selain laptop dan printer, berikut perangkat smart school dan sarana operasional yang paling sering dibutuhkan sekolah di Pontianak lewat SIPLah.',
+    category: 'Pengadaan SIPLah',
+    readTime: '5 min baca',
+    publishDate: '5 Desember 2026',
+    isoDate: '2026-12-05T10:00:00+07:00',
+    author: {
+      name: 'Tim Pengadaan ZAG Digital',
+      role: 'SIPLah & School Infrastructure Specialist'
+    },
+    tags: ['CCTV Sekolah Pontianak', 'Absensi Face ID', 'Website Sekolah sch.id', 'SIPLah Pontianak'],
+    gradient: 'from-emerald-500/20 via-blue-600/10 to-sky-500/20',
+    content: `
+Penggunaan Dana BOSP di sekolah tidak terbatas pada buku, laptop, dan printer. Banyak sekolah modern di **Kota Pontianak** kini memprioritaskan infrastruktur keamanan, kedisiplinan digital, dan publikasi informasi resmi sekolah.
+
+Berikut 4 kelompok pengadaan yang sangat berdampak bagi operasional sekolah:
+
+---
+
+### 1. Keamanan Lingkungan Sekolah (CCTV 4 & 8 Channel + Pasang)
+Pemasangan kamera pengawas di gerbang utama, area parkir, koridor kelas, dan ruang laboratorium komputer membantu menjaga keamanan aset sekolah serta dapat dipantau dari smartphone kepala sekolah.
+
+---
+
+### 2. Mesin Absensi Face ID, Sidik Jari & Kartu RFID
+Rekap kehadiran guru dan staf menjadi jauh lebih rapi tanpa rekap manual. Data kehadiran dapat diekspor langsung ke format Excel untuk kebutuhan administrasi bulanan.
+
+---
+
+### 3. Website Resmi Sekolah (.sch.id) & Sistem PPDB Online
+Website resmi berdomain \`.sch.id\` menjadi pusat informasi resmi sekolah bagi orang tua dan dinas, termasuk pengumuman kegiatan, profil tenaga pendidik, hingga sistem PPDB/SPMB Online.
+
+---
+
+### 4. Sarana Prasarana & Kebutuhan Rutin Kelas
+Selain perangkat teknologi, pemenuhan sarana kelas seperti **Proyektor LCD Epson, Layar Tripod, Set Meja Kursi Siswa, Lemari Arsip Besi, Kertas HVS A4/F4, serta Kotak P3K UKS** juga rutin diadakan setiap triwulan.
+
+Semua kategori di atas dapat Anda tinjau estimasi harganya untuk area Pontianak di [Katalog Produk ZAG Digital](/product) atau halaman informasi [SIPLah Pontianak](/siplah-pontianak).
+    `
   }
 ];
 

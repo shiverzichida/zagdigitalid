@@ -1,0 +1,298 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import { COMPANY_INFO } from '../data/companyData';
+import {
+  ChevronRight,
+  MapPin,
+  MessageSquare,
+  Store,
+  ClipboardList,
+  CheckCircle2,
+  ShieldCheck,
+  Monitor,
+  Camera,
+  Globe,
+  Package,
+  Layers,
+} from 'lucide-react';
+
+const faqs = [
+  {
+    q: 'Apakah transaksi melalui ZAG Digital Indonesia mendukung Dana BOS / BOSP lewat SIPLah TokoLadang?',
+    a: 'Ya. ZAG Digital Indonesia melayani pengadaan barang dan jasa satuan pendidikan (SD, SMP, SMA, SMK) di Kota Pontianak, Kabupaten Kubu Raya, dan seluruh Kalimantan Barat melalui platform resmi SIPLah TokoLadang.',
+  },
+  {
+    q: 'Apakah harga di katalog sudah termasuk pajak (PPN 12% & DPP Nilai Lain)?',
+    a: 'Seluruh harga tayang di halaman /product merupakan harga termasuk pajak sesuai skema SIPLah TokoLadang (menampilkan rincian DPP Nilai Lain, PPN 12%, dan DPP PPh) sehingga memudahkan Bendahara BOS menyusun RKAS dan SPJ.',
+  },
+  {
+    q: 'Bagaimana cara meminta Surat Penawaran Harga (SPH) sebelum melakukan checkout di SIPLah?',
+    a: 'Anda dapat memilih barang di halaman Katalog Produk (/product), klik "+ Tambah ke RAB", isi nama sekolah di widget Simulasi RAB, lalu langsung mencetak atau mengunduh Surat Penawaran Harga PDF secara instan.',
+  },
+  {
+    q: 'Apakah tersedia layanan pengantaran, pemasangan CCTV, dan setup Lab ANBK di Pontianak?',
+    a: 'Tersedia. Untuk wilayah Kota Pontianak dan Kubu Raya, tim teknisi kami melayani pengantaran unit, instalasi jaringan LAN/MikroTik lab komputer, pemasangan CCTV sekolah, serta konfigurasi mesin absensi Face ID.',
+  },
+];
+
+const localJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LocalBusiness',
+      '@id': 'https://www.zagdigitalid.com/#organization',
+      name: COMPANY_INFO.name,
+      url: 'https://www.zagdigitalid.com/siplah-pontianak',
+      image: 'https://www.zagdigitalid.com/zag-logo.jpg',
+      telephone: '+6289619320345',
+      hasMap: COMPANY_INFO.googleMapsUrl,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Pontianak',
+        addressRegion: 'Kalimantan Barat',
+        addressCountry: 'ID',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: COMPANY_INFO.coordinates.lat,
+        longitude: COMPANY_INFO.coordinates.lng,
+      },
+      areaServed: ['Kota Pontianak', 'Kabupaten Kubu Raya', 'Kalimantan Barat'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: 'https://www.zagdigitalid.com/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'SIPLah Pontianak',
+          item: 'https://www.zagdigitalid.com/siplah-pontianak',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+
+const categories = [
+  {
+    title: 'Perangkat IT, Lab Komputer & ANBK',
+    desc: 'Laptop TKDN, Chromebook, PC All-in-One, Proyektor Epson, Printer EcoTank, UPS 1200VA, Router MikroTik, dan Kabel LAN Cat6.',
+    icon: Monitor,
+  },
+  {
+    title: 'Paket Bundling Sekolah Siap RKAS',
+    desc: 'Paket Lab ANBK 10 Chromebook, Paket Smart Class (Proyektor + Sound System), Paket Keamanan CCTV + Face ID, dan Paket Digitalisasi Sekolah.',
+    icon: Layers,
+  },
+  {
+    title: 'Keamanan, Absensi & Smart School',
+    desc: 'Mesin absensi Face ID/RFID, paket CCTV 4 & 8 channel plus pemasangan Pontianak, bel sekolah otomatis, dan sound system TOA.',
+    icon: Camera,
+  },
+  {
+    title: 'Jasa Website (.sch.id) & Aplikasi Sekolah',
+    desc: 'Pembuatan website resmi sekolah domain .sch.id, aplikasi PPDB/SPMB Online, CBT ujian, serta jasa instalasi jaringan & maintenance lab.',
+    icon: Globe,
+  },
+  {
+    title: 'Sarana Prasarana & Kebutuhan Rutin BOS',
+    desc: 'Set meja kursi siswa, lemari arsip besi, papan tulis whiteboard, kertas HVS A4/F4, spidol, cetak spanduk, alat kebersihan, dan UKS.',
+    icon: Package,
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Pilih Produk & Hitung RAB',
+    text: 'Buka katalog produk di /product, bandingkan harga termasuk pajak (DPP Nilai Lain & PPN 12%), lalu masukkan ke Simulasi RAB.',
+  },
+  {
+    num: '02',
+    title: 'Cetak Penawaran PDF',
+    text: 'Isi nama sekolah di widget Simulasi RAB untuk mencetak Surat Penawaran Harga berkop resmi sebagai acuan RKAS atau persetujuan Kepala Sekolah.',
+  },
+  {
+    num: '03',
+    title: 'Konfirmasi & Checkout SIPLah',
+    text: 'Klik tombol Beli di SIPLah TokoLadang pada produk atau hubungi WhatsApp kami untuk konfirmasi stok area Pontianak dan penerbitan tautan pesanan.',
+  },
+  {
+    num: '04',
+    title: 'Pengiriman, Instalasi & SPJ',
+    text: 'Barang dikirim atau dipasang langsung oleh tim kami di Kota Pontianak dan Kubu Raya beserta kelengkapan berita acara serah terima dan faktur resmi.',
+  },
+];
+
+const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
+  'Halo ZAG Digital Pontianak, saya ingin konsultasi pengadaan barang/jasa sekolah melalui SIPLah TokoLadang.'
+)}`;
+---
+
+<Layout
+  title="Penyedia Pengadaan Sekolah SIPLah Pontianak & Kalimantan Barat | ZAG Digital Indonesia"
+  description="Mitra resmi pengadaan barang dan jasa sekolah (Dana BOS/BOSP) melalui SIPLah TokoLadang di Kota Pontianak & Kalimantan Barat. Tersedia laptop, Chromebook ANBK, CCTV, Face ID, website .sch.id, dan simulasi RAB PDF."
+  canonicalUrl="https://www.zagdigitalid.com/siplah-pontianak"
+  jsonLd={localJsonLd}
+>
+  <Navbar client:load />
+
+  <main class="pt-28 pb-20 flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400">
+        <a href="/" class="hover:text-sky-300 transition-colors">Beranda</a>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+        <span class="text-sky-300 font-medium">SIPLah Pontianak</span>
+      </nav>
+
+      {/* Hero Section */}
+      <section class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-6 sm:p-10 space-y-6">
+        <div class="max-w-3xl space-y-4">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Penyedia Pengadaan Sekolah <span class="text-sky-300">SIPLah Pontianak</span> &amp; Kalimantan Barat
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            ZAG Digital Indonesia membantu satuan pendidikan (SD, SMP, SMA, SMK) di Kota Pontianak, Kabupaten Kubu Raya, dan Kalimantan Barat memenuhi kebutuhan perangkat IT, lab ANBK, sistem keamanan CCTV &amp; absensi, website sekolah, hingga sarana operasional melalui SIPLah TokoLadang.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/product"
+            class="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+          >
+            <Store className="w-4 h-4 shrink-0" />
+            <span>Buka Katalog 52+ Produk</span>
+          </a>
+
+          <a
+            href="/product"
+            class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-500/40 text-sky-200 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          >
+            <ClipboardList className="w-4 h-4 text-sky-400 shrink-0" />
+            <span>Buat Simulasi RAB PDF</span>
+          </a>
+
+          <a
+            href={COMPANY_INFO.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          >
+            <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
+            <span>Lokasi Google Maps Pontianak</span>
+          </a>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+          >
+            <MessageSquare className="w-4 h-4 shrink-0" />
+            <span>Konsultasi Pengadaan WA</span>
+          </a>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Harga Transparan Termasuk Pajak (PPN 12% &amp; DPP Nilai Lain)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
+            <span>Dukungan Teknisi Lokal Area Kota Pontianak &amp; Kubu Raya</span>
+          </span>
+        </div>
+      </section>
+
+      {/* Procurement Categories */}
+      <section class="space-y-6">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Kebutuhan Sekolah yang Dapat Diadakan Melalui Kami
+          </h2>
+          <p class="text-sm text-slate-300">
+            Seluruh kategori berikut tersedia di katalog online dengan estimasi harga pasar Kota Pontianak.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {categories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <div class="rounded-2xl bg-[#0c1428] border border-slate-800/80 hover:border-sky-500/40 transition-colors p-6 space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-sky-300">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 class="text-base font-bold text-white">{cat.title}</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">{cat.desc}</p>
+                <div class="pt-1">
+                  <a
+                    href="/product"
+                    class="text-xs font-semibold text-sky-300 hover:text-sky-200 underline underline-offset-4"
+                  >
+                    Lihat produk di katalog
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4-Step Flow */}
+      <section class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-6 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Alur Pengadaan SIPLah TokoLadang di Pontianak
+          </h2>
+          <p class="text-sm text-slate-300">
+            Proses praktis dari penyusunan anggaran RKAS hingga serah terima barang di sekolah Anda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {steps.map((s) => (
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-5 space-y-2">
+              <div class="text-xs font-mono font-bold text-sky-400">LANGKAH {s.num}</div>
+              <h3 class="text-base font-bold text-white">{s.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section class="space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+          Pertanyaan Umum Bendahara BOS &amp; Sekolah
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {faqs.map((item) => (
+            <div class="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-6 space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-white">{item.q}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>

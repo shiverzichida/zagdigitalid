@@ -32,15 +32,35 @@ const baseJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "LocalBusiness"],
       "@id": "https://www.zagdigitalid.com/#organization",
       "name": "ZAG Digital Indonesia",
       "url": "https://www.zagdigitalid.com",
       "logo": "https://www.zagdigitalid.com/zag-logo.jpg",
-      "description": "Software House & IoT Engineering Specialist di Indonesia",
+      "image": "https://www.zagdigitalid.com/zag-logo.jpg",
+      "description": "Software House, IT Consultant, dan Penyedia Pengadaan Sekolah SIPLah di Kota Pontianak, Kalimantan Barat.",
+      "hasMap": COMPANY_INFO.googleMapsUrl,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pontianak",
+        "addressRegion": "Kalimantan Barat",
+        "addressCountry": "ID"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": COMPANY_INFO.coordinates.lat,
+        "longitude": COMPANY_INFO.coordinates.lng
+      },
+      "areaServed": [
+        "Kota Pontianak",
+        "Kabupaten Kubu Raya",
+        "Kalimantan Barat",
+        "Indonesia"
+      ],
       "sameAs": [
         "https://instagram.com/zagdigital.id",
-        "https://github.com/shiverzichida/zagdigitalid"
+        "https://github.com/shiverzichida/zagdigitalid",
+        COMPANY_INFO.googleMapsUrl
       ],
       "contactPoint": {
         "@type": "ContactPoint",
@@ -78,7 +98,7 @@ const baseJsonLd = {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content="software house indonesia, jasa pembuatan website, turnstile gate face id gym, smart locker iot, sistem informasi logistik, bill of lading system, hris cuti, web developer indonesia, zag digital, it consultant" />
+    <meta name="keywords" content="siplah pontianak, penyedia siplah pontianak, siplah tokoladang pontianak, pengadaan sekolah pontianak, software house pontianak, jasa pembuatan website pontianak, turnstile gate face id, smart locker iot, sistem informasi logistik, zag digital indonesia" />
     <meta name="author" content="ZAG Digital Indonesia" />
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
     <meta name="theme-color" content="#080d1a" />

@@ -21,6 +21,12 @@ export const GET: APIRoute = async () => {
       priority: '0.9',
     },
     {
+      url: `${baseUrl}/siplah-pontianak`,
+      lastmod: new Date().toISOString(),
+      changefreq: 'weekly',
+      priority: '0.95',
+    },
+    {
       url: `${baseUrl}/blog`,
       lastmod: '2026-10-06T16:00:00+07:00',
       changefreq: 'daily',
