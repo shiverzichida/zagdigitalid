@@ -4,6 +4,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer.astro';
 import WhatsAppFloating from '../../components/WhatsAppFloating.astro';
 import ProductCatalog from '../../components/ProductCatalog';
+import RabDrawer from '../../components/RabDrawer';
 import { getStoreSettings, listProducts } from '../../lib/products';
 import { isDatabaseConfigured } from '../../lib/db';
 import { DEFAULT_STORE_SETTINGS } from '../../lib/productTypes';
@@ -157,5 +158,6 @@ const whatsappStoreUrl = `https://wa.me/${storeSettings.whatsapp_number}?text=${
   </main>
 
   <Footer />
+  <RabDrawer client:load storeSettings={storeSettings} />
   <WhatsAppFloating />
 </Layout>

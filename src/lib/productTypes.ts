@@ -107,6 +107,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
 };
 
 export const SUGGESTED_CATEGORIES = [
+  'Paket Bundling Sekolah',
   'Perangkat IT, Lab & ANBK',
   'Keamanan, Absensi & Smart School',
   'Jasa IT & Digitalisasi Sekolah',

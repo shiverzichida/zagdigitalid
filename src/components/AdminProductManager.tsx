@@ -14,6 +14,8 @@ import {
   RefreshCw,
   Eye,
   Lock,
+  Upload,
+  Download,
 } from 'lucide-react';
 import {
   STOCK_STATUS_LABELS,
@@ -165,6 +167,11 @@ export default function AdminProductManager({
   const [settings, setSettings] = useState<StoreSettings>(initialSettings);
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [settingsError, setSettingsError] = useState('');
+
+  // SIPLah link filter, photo upload & CSV bulk sync
+  const [siplahFilter, setSiplahFilter] = useState<'all' | 'missing' | 'linked'>('all');
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [csvImporting, setCsvImporting] = useState(false);
 
   const loadProducts = async () => {
     setListLoading(true);
@@ -393,7 +400,169 @@ export default function AdminProductManager({
     }));
   };
 
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setUploadingPhoto(true);
+    setFormError('');
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('slug', form.slug.trim() || form.name.trim() || 'produk');
+
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const data = await res.json().catch(() => null);
+      if (res.status === 401) {
+        setAuthenticated(false);
+        setModalOpen(false);
+        return;
+      }
+      if (!res.ok || !data?.ok || !data?.url) {
+        throw new Error(data?.error || 'Gagal mengunggah gambar ke VPS.');
+      }
+      setForm((prev) => ({ ...prev, image_url: data.url }));
+    } catch (err: unknown) {
+      setFormError(err instanceof Error ? err.message : 'Gagal upload gambar.');
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const handleExportCsv = () => {
+    const headers = [
+      'id',
+      'slug',
+      'name',
+      'category',
+      'price_incl_tax',
+      'stock_status',
+      'stock_qty',
+      'siplah_url',
+      'image_url',
+      'is_published',
+    ];
+    const esc = (v: unknown) => {
+      const s = String(v ?? '');
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const lines = [
+      headers.join(','),
+      ...products.map((p) => headers.map((h) => esc((p as unknown as Record<string, unknown>)[h])).join(',')),
+    ];
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], {
+      type: 'text/csv;charset=utf-8;',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `zag-siplah-products-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const parseCsvRows = (text: string): Record<string, string>[] => {
+    const rows: string[][] = [];
+    let row: string[] = [];
+    let field = '';
+    let inQuotes = false;
+    const clean = text.replace(/^\uFEFF/, '');
+
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQuotes) {
+        if (ch === '"' && clean[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          field += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ',') {
+        row.push(field);
+        field = '';
+      } else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && clean[i + 1] === '\n') i++;
+        row.push(field);
+        if (row.some((c) => c.trim() !== '')) rows.push(row);
+        row = [];
+        field = '';
+      } else {
+        field += ch;
+      }
+    }
+    if (field !== '' || row.length > 0) {
+      row.push(field);
+      if (row.some((c) => c.trim() !== '')) rows.push(row);
+    }
+
+    if (rows.length < 2) return [];
+    const headers = rows[0].map((h) => h.trim());
+    return rows.slice(1).map((cols) => {
+      const obj: Record<string, string> = {};
+      headers.forEach((h, idx) => {
+        if (h) obj[h] = (cols[idx] ?? '').trim();
+      });
+      return obj;
+    });
+  };
+
+  const handleImportCsv = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setCsvImporting(true);
+    setNotice(null);
+    try {
+      const text = await file.text();
+      const rows = parseCsvRows(text);
+      if (rows.length === 0) {
+        throw new Error('File CSV kosong atau tidak memiliki baris data.');
+      }
+
+      const res = await fetch('/api/products/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rows }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.status === 401) {
+        setAuthenticated(false);
+        return;
+      }
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || 'Import CSV gagal.');
+      }
+
+      setNotice({
+        type: 'success',
+        text: `Import CSV selesai: ${data.updated} produk diperbarui, ${data.created} ditambahkan${
+          data.skipped?.length ? `, ${data.skipped.length} dilewati` : ''
+        }.`,
+      });
+      await loadProducts();
+    } catch (err: unknown) {
+      setNotice({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Gagal memproses file CSV.',
+      });
+    } finally {
+      setCsvImporting(false);
+    }
+  };
+
+  const siplahLinkedCount = products.filter((p) => Boolean(p.siplah_url)).length;
+  const siplahMissingCount = products.length - siplahLinkedCount;
+
   const filteredProducts = products.filter((p) => {
+    if (siplahFilter === 'missing' && p.siplah_url) return false;
+    if (siplahFilter === 'linked' && !p.siplah_url) return false;
+
     const q = searchQuery.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -580,28 +749,78 @@ export default function AdminProductManager({
         </div>
       )}
 
-      {/* Search & Refresh Bar */}
-      <div className="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari produk berdasarkan nama, kategori, merek, atau SKU..."
-            aria-label="Filter daftar produk admin"
-            className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-          />
+      {/* Search, SIPLah Link Filter & CSV Bulk Actions */}
+      <div className="rounded-2xl bg-[#0c1428] border border-slate-800/80 p-4 space-y-3">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari produk berdasarkan nama, kategori, merek, atau SKU..."
+              aria-label="Filter daftar produk admin"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={products.length === 0}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 disabled:opacity-50"
+            >
+              <Download className="w-4 h-4 text-sky-400" />
+              <span>Export CSV</span>
+            </button>
+
+            <label className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">
+              <Upload className="w-4 h-4 text-emerald-400" />
+              <span>{csvImporting ? 'Mengimpor...' : 'Import CSV'}</span>
+              <input
+                type="file"
+                accept=".csv,text/csv"
+                disabled={csvImporting}
+                onChange={handleImportCsv}
+                className="sr-only"
+              />
+            </label>
+
+            <button
+              type="button"
+              onClick={() => void loadProducts()}
+              disabled={listLoading}
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <RefreshCw className={`w-4 h-4 ${listLoading ? 'animate-spin' : ''}`} />
+              <span>Muat Ulang ({products.length})</span>
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadProducts()}
-          disabled={listLoading}
-          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-        >
-          <RefreshCw className={`w-4 h-4 ${listLoading ? 'animate-spin' : ''}`} />
-          <span>Muat Ulang ({products.length})</span>
-        </button>
+
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-800/70">
+          {(
+            [
+              { id: 'all', label: `Semua (${products.length})` },
+              { id: 'missing', label: `Belum Ada Link SIPLah (${siplahMissingCount})` },
+              { id: 'linked', label: `Sudah Terhubung SIPLah (${siplahLinkedCount})` },
+            ] as const
+          ).map((pill) => (
+            <button
+              key={pill.id}
+              type="button"
+              onClick={() => setSiplahFilter(pill.id)}
+              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                siplahFilter === pill.id
+                  ? 'bg-blue-700 text-white'
+                  : 'bg-slate-950/70 border border-slate-800 text-slate-300 hover:text-white'
+              }`}
+            >
+              {pill.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Error State */}
@@ -1357,15 +1576,28 @@ export default function AdminProductManager({
               {/* Images & Description */}
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row gap-4 items-start">
-                  <div className="flex-1 w-full">
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                      URL Foto Utama Produk
-                    </label>
+                  <div className="flex-1 w-full space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="block text-xs font-medium text-slate-300">
+                        URL Foto Utama Produk
+                      </label>
+                      <label className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900/80 border border-sky-500/40 text-xs font-semibold text-sky-200 cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>{uploadingPhoto ? 'Mengunggah...' : 'Upload Foto ke VPS'}</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          disabled={uploadingPhoto}
+                          onChange={handlePhotoUpload}
+                          className="sr-only"
+                        />
+                      </label>
+                    </div>
                     <input
                       type="url"
                       value={form.image_url}
                       onChange={(e) => setForm({ ...form, image_url: e.target.value })}
-                      placeholder="https://..."
+                      placeholder="https://... atau klik Upload Foto ke VPS"
                       className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder:text-slate-500"
                     />
                   </div>
